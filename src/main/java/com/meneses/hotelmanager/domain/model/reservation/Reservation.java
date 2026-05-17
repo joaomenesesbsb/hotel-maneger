@@ -1,6 +1,5 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
-import com.meneses.hotelmanager.domain.model.guest.Guest;
 import com.meneses.hotelmanager.domain.model.room.RoomType;
 import com.meneses.hotelmanager.shared.valueobject.DateRange;
 import com.meneses.hotelmanager.shared.valueobject.Money;
@@ -97,7 +96,7 @@ public class Reservation {
     public void confirm() {
         if (status != ReservationStatus.REQUESTED) {
             throw new IllegalStateException(
-                    "Reservation cannot to e confirmed!"
+                    "Reservation cannot be confirmed!"
             );
         }
         this.status = ReservationStatus.CONFIRMED;
@@ -105,20 +104,20 @@ public class Reservation {
     }
 
     public void cancel(){
-        if (status != ReservationStatus.CANCELED) {
+        if (status == ReservationStatus.CANCELED) {
             throw new IllegalStateException(
-                    "Reservation cannot to e confirmed!"
+                    "Reservation cannot be cancelled."
             );
         }
         this.status = ReservationStatus.CANCELED;
     }
 
-    public Money calculateTotal() {
+    private Money calculateTotal() {
 
         long days = ChronoUnit.DAYS.between(period.getEntry(), period.getDeparture());
 
         if (days <= 0) days = 1;
-        return reservedDailyRate.multiply(Math.toIntExact(days));
+        return roomType.getDailyRate().multiply(Math.toIntExact(days));
     }
 
     public UUID getId() {
