@@ -6,6 +6,9 @@ import com.meneses.hotelmanager.infrastructure.persistence.SpringDataReservation
 import com.meneses.hotelmanager.infrastructure.persistence.mappers.ReservationMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+import java.util.UUID;
+
 @Component
 public class PostgresReservationRepository implements ReservationRepository {
 
@@ -16,9 +19,14 @@ public class PostgresReservationRepository implements ReservationRepository {
     }
 
     @Override
-    public void save(Reservation domain) {
+    public void save(Reservation reservation) {
 
         springDataRepository.save(ReservationMapper.toEntity(domain));
+    }
+
+    @Override
+    public Optional<Reservation> findById(UUID reservationId) {
+        return springDataRepository.findById(reservationId).map(ReservationMapper::toDomain);
     }
 
 }
