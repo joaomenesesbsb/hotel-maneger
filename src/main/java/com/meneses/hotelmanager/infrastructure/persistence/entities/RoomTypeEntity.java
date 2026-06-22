@@ -20,6 +20,9 @@ public class RoomTypeEntity {
     @Column(name = "type_name")
     private String name;
 
+    @Column(name = "max_guests")
+    private Integer maxGuests;
+
     @Column(name = "description")
     private String description;
 
@@ -32,10 +35,12 @@ public class RoomTypeEntity {
     public RoomTypeEntity(
             UUID id,
             String name,
+            Integer maxGuests,
             String description,
             MoneyEmbeddable dailyRate) {
         this.id = id;
         this.name = name;
+        this.maxGuests = maxGuests;
         this.description = description;
         this.dailyRate = dailyRate;
     }
@@ -47,6 +52,8 @@ public class RoomTypeEntity {
     public String getName() {
         return name;
     }
+
+    public Integer getMaxGuests() {return maxGuests;}
 
     public String getDescription() {
         return description;

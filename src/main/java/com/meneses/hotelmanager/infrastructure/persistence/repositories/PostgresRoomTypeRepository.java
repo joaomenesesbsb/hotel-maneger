@@ -20,6 +20,7 @@ public class PostgresRoomTypeRepository implements RoomTypeRepository {
 
     @Override
     public Optional<RoomType> findById(UUID id) {
+
         return repository.findById(id).map(RoomTypeMapper::toDomain);
     }
 }

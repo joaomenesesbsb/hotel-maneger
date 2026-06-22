@@ -26,6 +26,7 @@ public class ReservationTest {
         roomType = new RoomType(
                 UUID.randomUUID(),
                 "Luxury",
+                4,
                 "Luxury Room",
                 Money.of(new BigDecimal("250.00"))
         );
