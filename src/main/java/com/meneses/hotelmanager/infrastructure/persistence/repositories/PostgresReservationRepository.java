@@ -39,4 +39,13 @@ public class PostgresReservationRepository implements ReservationRepository {
         springDataRepository.save(ReservationMapper.toEntity(reservation));
     }
 
+    @Override
+    public void cancel(UUID reservationId) {
+        Reservation reservation = springDataRepository.findById(reservationId)
+                .map(ReservationMapper::toDomain).orElseThrow(() ->
+                        new EntityNotFoundException("Reservation not found"));
+        reservation.cancel();
+        springDataRepository.save(ReservationMapper.toEntity(reservation));
+    }
+
 }

@@ -9,4 +9,6 @@ public interface ReservationRepository {
     Optional<Reservation> findById(UUID guestId);
 
     void confirm(UUID reservationId);
+
+    void cancel(UUID reservationId);
 }

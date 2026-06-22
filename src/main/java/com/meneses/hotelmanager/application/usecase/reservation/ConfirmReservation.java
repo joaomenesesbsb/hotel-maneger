@@ -1,6 +1,5 @@
 package com.meneses.hotelmanager.application.usecase.reservation;
 
-import com.meneses.hotelmanager.application.dto.CreateReservationRequest;
 import com.meneses.hotelmanager.domain.model.reservation.ReservationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
