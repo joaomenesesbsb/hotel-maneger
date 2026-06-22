@@ -7,4 +7,6 @@ import java.util.UUID;
 public interface ReservationRepository {
     void save(Reservation reservation);
     Optional<Reservation> findById(UUID guestId);
+
+    void confirm(UUID reservationId);
 }
