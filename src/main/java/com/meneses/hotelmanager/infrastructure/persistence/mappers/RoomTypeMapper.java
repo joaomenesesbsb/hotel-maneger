@@ -12,6 +12,7 @@ public class RoomTypeMapper {
         return new RoomTypeEntity(
                 domain.getId(),
                 domain.getName(),
+                domain.getMaxGuests(),
                 domain.getDescription(),
                 MoneyMapper.toEmbeddable(domain.getDailyRate())
         );
@@ -23,6 +24,7 @@ public class RoomTypeMapper {
         return RoomType.restore(
                 entity.getId(),
                 entity.getName(),
+                entity.getMaxGuests(),
                 entity.getDescription(),
                 MoneyMapper.toDomain(entity.getDailyRate())
         );

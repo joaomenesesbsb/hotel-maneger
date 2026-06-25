@@ -1,5 +1,20 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
+
+import java.util.Optional;
+import java.util.UUID;
+
 public interface ReservationRepository {
     void save(Reservation reservation);
+
+    Optional<Reservation> findById(UUID guestId);
+    public Reservation findReservationById(UUID reservationId);
+
+    void confirm(UUID reservationId);
+
+    void cancel(UUID reservationId);
+
+    boolean ifReservationExists(UUID reservationId);
+
+    Reservation update(Reservation reservation);
 }
