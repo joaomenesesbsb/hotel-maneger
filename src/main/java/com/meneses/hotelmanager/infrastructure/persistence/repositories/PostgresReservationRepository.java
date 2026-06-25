@@ -31,6 +31,14 @@ public class PostgresReservationRepository implements ReservationRepository {
     }
 
     @Override
+    public Reservation findReservationById(UUID reservationId) {
+        return springDataRepository.findById(reservationId)
+                .map(ReservationMapper::toDomain)
+                .orElseThrow(() -> new RuntimeException("Reservation not found"));
+    }
+
+
+    @Override
     public void confirm(UUID reservationId) {
         Reservation reservation = springDataRepository.findById(reservationId)
                 .map(ReservationMapper::toDomain).orElseThrow(() ->
@@ -46,6 +54,19 @@ public class PostgresReservationRepository implements ReservationRepository {
                         new EntityNotFoundException("Reservation not found"));
         reservation.cancel();
         springDataRepository.save(ReservationMapper.toEntity(reservation));
+    }
+
+    @Override
+    public boolean ifReservationExists(UUID reservationId) {
+        return springDataRepository.existsById(reservationId);
+    }
+
+    @Override
+    public Reservation update(Reservation reservation) {
+        ReservationEntity entityToSave = ReservationMapper.toEntity(reservation);
+        ReservationEntity savedEntity = springDataRepository.save(entityToSave);
+
+        return ReservationMapper.toDomain(savedEntity);
     }
 
 }

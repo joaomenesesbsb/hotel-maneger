@@ -9,7 +9,7 @@ public interface GuestRepository {
 
     Optional<Guest> findById(UUID guestId);
 
-    public boolean guestExists(UUID guestId);
+    boolean guestExists(UUID guestId);
 
     void deleteByGuestId(UUID guestId);
 }

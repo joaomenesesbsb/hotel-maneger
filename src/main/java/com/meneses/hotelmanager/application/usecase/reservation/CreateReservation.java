@@ -20,7 +20,7 @@ public class CreateReservation {
     private final RoomTypeRepository roomTypeRepository;
     private final GuestRepository guestRepository;
 
-    public void Create(CreateReservationRequest request) {
+    public void create(CreateReservationRequest request) {
 
 
         if (!guestRepository.guestExists(request.getGuestId())){

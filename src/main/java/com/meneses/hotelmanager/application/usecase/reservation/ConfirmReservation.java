@@ -12,7 +12,7 @@ public class ConfirmReservation {
 
     private final ReservationRepository reservationRepository;
 
-    public void Confirm(UUID reservationId) {
+    public void confirm(UUID reservationId) {
         reservationRepository.confirm(reservationId);
     }
 }

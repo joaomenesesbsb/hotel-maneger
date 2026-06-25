@@ -85,6 +85,16 @@ public class Reservation {
     }
 
     public void reschedule(DateRange newPeriod) {
+        if (newPeriod.getEntry().isBefore(newPeriod.getDeparture())) {
+            throw new IllegalArgumentException(
+                    "Departure date cannot be before entry date"
+            );
+        }
+        if (newPeriod.getDeparture().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Entry date cannot be in the past"
+            );
+        }
         if (this.status == ReservationStatus.CONFIRMED) {
             throw new IllegalStateException(
                     "Cannot reschedule a confirmed reservation."
