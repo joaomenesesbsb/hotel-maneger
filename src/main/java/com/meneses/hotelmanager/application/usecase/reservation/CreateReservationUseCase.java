@@ -14,13 +14,13 @@ import java.time.LocalDate;
 
 @RequiredArgsConstructor
 @Service
-public class CreateReservation {
+public class CreateReservationUseCase {
 
     private final ReservationRepository reservationRepository;
     private final RoomTypeRepository roomTypeRepository;
     private final GuestRepository guestRepository;
 
-    public void create(CreateReservationRequest request) {
+    public Reservation execute(CreateReservationRequest request) {
 
 
         if (!guestRepository.guestExists(request.getGuestId())){
@@ -52,7 +52,7 @@ public class CreateReservation {
                 request.getNumberOfGuest(),
                 request.getGuestId());
 
-        reservationRepository.save(reservation);
+        return reservationRepository.save(reservation);
     }
 
 }

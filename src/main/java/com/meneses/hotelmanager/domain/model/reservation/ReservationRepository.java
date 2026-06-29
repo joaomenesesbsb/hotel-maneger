@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ReservationRepository {
-    void save(Reservation reservation);
+    Reservation save(Reservation reservation);
 
     Optional<Reservation> findById(UUID guestId);
     public Reservation findReservationById(UUID reservationId);

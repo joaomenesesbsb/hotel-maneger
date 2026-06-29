@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Service
-public class CancelReservation {
+public class CancelReservationUseCase {
 
     private final ReservationRepository reservationRepository;
 

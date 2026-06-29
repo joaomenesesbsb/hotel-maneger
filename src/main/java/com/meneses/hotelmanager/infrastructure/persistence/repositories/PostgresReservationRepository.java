@@ -21,8 +21,10 @@ public class PostgresReservationRepository implements ReservationRepository {
     }
 
     @Override
-    public void save(Reservation reservation) {
-        springDataRepository.save(ReservationMapper.toEntity(reservation));
+    public Reservation save(Reservation reservation) {
+        ReservationEntity entityToSave = ReservationMapper.toEntity(reservation);
+        ReservationEntity savedEntity = springDataRepository.save(entityToSave);
+        return ReservationMapper.toDomain(savedEntity);
     }
 
     @Override
