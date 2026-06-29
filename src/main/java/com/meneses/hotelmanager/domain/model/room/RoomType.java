@@ -2,7 +2,6 @@ package com.meneses.hotelmanager.domain.model.room;
 
 import com.meneses.hotelmanager.shared.valueobject.Money;
 
-import java.math.BigDecimal;
 import java.util.UUID;
 
 public class RoomType {

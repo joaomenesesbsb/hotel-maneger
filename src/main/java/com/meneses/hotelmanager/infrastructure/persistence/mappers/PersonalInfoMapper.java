@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.infrastructure.persistence.mappers;
 
 import com.meneses.hotelmanager.infrastructure.persistence.embeddables.PersonalInfoEmbeddable;
-import com.meneses.hotelmanager.shared.valueobject.PersonalInfo;
+import com.meneses.hotelmanager.domain.model.guest.valueobject.PersonalInfo;
 
 public class PersonalInfoMapper {
 

@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.infrastructure.persistence.mappers;
 
 import com.meneses.hotelmanager.infrastructure.persistence.embeddables.DateRangeEmbeddable;
-import com.meneses.hotelmanager.shared.valueobject.DateRange;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.DateRange;
 
 public class DateRangeMapper {
 

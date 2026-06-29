@@ -1,12 +1,12 @@
 package com.meneses.hotelmanager.infrastructure.persistence.mappers;
 
 import com.meneses.hotelmanager.infrastructure.persistence.embeddables.ReservationTimeStampsEmbeddable;
-import com.meneses.hotelmanager.shared.valueobject.ReservatioTimestamps;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.ReservationTimestamps;
 
 public class ReservationTimeStampsMapper {
 
     public static ReservationTimeStampsEmbeddable toEmbeddable(
-            ReservatioTimestamps domain
+            ReservationTimestamps domain
     ) {
 
         if (domain == null) {
@@ -19,7 +19,7 @@ public class ReservationTimeStampsMapper {
         );
     }
 
-    public static ReservatioTimestamps toDomain(
+    public static ReservationTimestamps toDomain(
             ReservationTimeStampsEmbeddable embeddable
     ) {
 
@@ -27,7 +27,7 @@ public class ReservationTimeStampsMapper {
             return null;
         }
 
-        return  new ReservatioTimestamps(
+        return  new ReservationTimestamps(
                 embeddable.getRequestDate(),
                 embeddable.getConfirmationDate()
         );

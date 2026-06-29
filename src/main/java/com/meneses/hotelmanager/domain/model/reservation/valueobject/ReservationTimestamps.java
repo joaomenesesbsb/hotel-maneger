@@ -1,19 +1,19 @@
-package com.meneses.hotelmanager.shared.valueobject;
+package com.meneses.hotelmanager.domain.model.reservation.valueobject;
 
 import java.time.LocalDate;
 
-public class ReservatioTimestamps {
+public class ReservationTimestamps {
 
     private final LocalDate requestDate;
     private LocalDate confirmationDate;
 
-    public ReservatioTimestamps(LocalDate requestDate, LocalDate confirmationDate) {
+    public ReservationTimestamps(LocalDate requestDate, LocalDate confirmationDate) {
         this.requestDate = requestDate;
         this.confirmationDate = confirmationDate;
     }
 
-    public static ReservatioTimestamps create(){
-        return new ReservatioTimestamps(LocalDate.now(),null);
+    public static ReservationTimestamps create(){
+        return new ReservationTimestamps(LocalDate.now(),null);
     }
 
     public LocalDate getRequestDate() {

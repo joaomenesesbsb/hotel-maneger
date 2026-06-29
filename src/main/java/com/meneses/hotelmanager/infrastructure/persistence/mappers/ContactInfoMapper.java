@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.infrastructure.persistence.mappers;
 
 import com.meneses.hotelmanager.infrastructure.persistence.embeddables.ContactInfoEmbeddable;
-import com.meneses.hotelmanager.shared.valueobject.ContactInfo;
+import com.meneses.hotelmanager.domain.model.guest.valueobject.ContactInfo;
 
 public class ContactInfoMapper {
 

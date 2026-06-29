@@ -1,4 +1,4 @@
-package com.meneses.hotelmanager.shared.valueobject;
+package com.meneses.hotelmanager.domain.model.reservation.valueobject;
 
 import java.time.LocalDate;
 import java.util.Objects;

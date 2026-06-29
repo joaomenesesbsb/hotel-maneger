@@ -1,4 +1,9 @@
-package com.meneses.hotelmanager.shared.valueobject;
+package com.meneses.hotelmanager.domain.model.guest.valueobject;
+
+import com.meneses.hotelmanager.shared.valueobject.Address;
+import com.meneses.hotelmanager.shared.valueobject.BirthDate;
+import com.meneses.hotelmanager.shared.valueobject.Document;
+import com.meneses.hotelmanager.shared.valueobject.FullName;
 
 public class PersonalInfo {
 

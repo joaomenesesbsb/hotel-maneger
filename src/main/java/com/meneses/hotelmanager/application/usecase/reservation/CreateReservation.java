@@ -1,6 +1,6 @@
 package com.meneses.hotelmanager.application.usecase.reservation;
 
-import com.meneses.hotelmanager.application.dto.CreateReservationRequest;
+import com.meneses.hotelmanager.application.dto.request.CreateReservationRequest;
 import com.meneses.hotelmanager.domain.model.guest.GuestRepository;
 import com.meneses.hotelmanager.domain.model.reservation.Reservation;
 import com.meneses.hotelmanager.domain.model.reservation.ReservationRepository;

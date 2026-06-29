@@ -1,6 +1,6 @@
 package com.meneses.hotelmanager.application.usecase.reservation;
 
-import com.meneses.hotelmanager.application.dto.RescheduleRequest;
+import com.meneses.hotelmanager.application.dto.request.RescheduleRequest;
 import com.meneses.hotelmanager.domain.model.reservation.Reservation;
 import com.meneses.hotelmanager.domain.model.reservation.ReservationRepository;
 import jakarta.persistence.EntityNotFoundException;

@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.domain.model.guest;
 
-import com.meneses.hotelmanager.domain.model.reservation.Reservation;
-import com.meneses.hotelmanager.shared.valueobject.*;
+import com.meneses.hotelmanager.domain.model.guest.valueobject.ContactInfo;
+import com.meneses.hotelmanager.domain.model.guest.valueobject.PersonalInfo;
 
 import java.util.*;
 
@@ -43,16 +43,6 @@ public class Guest {
                 personalInfo,
                 contactInfo
         );
-    }
-
-    public void changeAddress(Address newAddress) {
-        this.personalInfo.changeAddress(newAddress);
-    }
-    public void changePhone(PhoneNumber newPhoneNumber) {
-        this.contactInfo.changePhone(newPhoneNumber);
-    }
-    public void changeEmail(Email newEmail) {
-        this.contactInfo.changeEmail(newEmail);
     }
 
     public UUID getId() {
