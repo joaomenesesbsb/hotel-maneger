@@ -16,4 +16,8 @@ public class RescheduleRequest {
 
     @NotNull
     private UUID reservationId;
+
+    public DateRange toDateRange() {
+        return new DateRange(period.getEntry(), period.getDeparture());
+    }
 }
