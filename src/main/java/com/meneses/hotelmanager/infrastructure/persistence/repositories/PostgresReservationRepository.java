@@ -1,11 +1,11 @@
 package com.meneses.hotelmanager.infrastructure.persistence.repositories;
 
+import com.meneses.hotelmanager.application.exception.ReservationNotFoundException;
 import com.meneses.hotelmanager.domain.model.reservation.Reservation;
 import com.meneses.hotelmanager.domain.model.reservation.ReservationRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.SpringDataReservationRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.entities.ReservationEntity;
 import com.meneses.hotelmanager.infrastructure.persistence.mappers.ReservationMapper;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -28,40 +28,40 @@ public class PostgresReservationRepository implements ReservationRepository {
     }
 
     @Override
-    public Optional<Reservation> findById(UUID reservationId) {
-        return springDataRepository.findById(reservationId).map(ReservationMapper::toDomain);
+    public Optional<Reservation> findById(UUID id) {
+        return springDataRepository.findById(id).map(ReservationMapper::toDomain);
     }
 
     @Override
-    public Reservation findReservationById(UUID reservationId) {
-        return springDataRepository.findById(reservationId)
+    public Reservation findReservationById(UUID id) {
+        return springDataRepository.findById(id)
                 .map(ReservationMapper::toDomain)
-                .orElseThrow(() -> new RuntimeException("Reservation not found"));
+                .orElseThrow(() -> new ReservationNotFoundException(id));
     }
 
 
     @Override
-    public void confirm(UUID reservationId) {
-        Reservation reservation = springDataRepository.findById(reservationId)
+    public void confirm(UUID id) {
+        Reservation reservation = springDataRepository.findById(id)
                 .map(ReservationMapper::toDomain).orElseThrow(() ->
-                        new EntityNotFoundException("Reservation not found"));
+                        new ReservationNotFoundException(id));
         reservation.confirm();
         springDataRepository.save(ReservationMapper.toEntity(reservation));
     }
 
     @Override
-    public Reservation cancel(UUID reservationId) {
-        Reservation reservation = springDataRepository.findById(reservationId)
+    public Reservation cancel(UUID id) {
+        Reservation reservation = springDataRepository.findById(id)
                 .map(ReservationMapper::toDomain).orElseThrow(() ->
-                        new EntityNotFoundException("Reservation not found"));
+                        new ReservationNotFoundException(id));
         reservation.cancel();
         ReservationEntity cancelledEntity = springDataRepository.save(ReservationMapper.toEntity(reservation));
         return ReservationMapper.toDomain(cancelledEntity);
     }
 
     @Override
-    public boolean ifReservationExists(UUID reservationId) {
-        return springDataRepository.existsById(reservationId);
+    public boolean ifReservationExists(UUID id) {
+        return springDataRepository.existsById(id);
     }
 
     @Override

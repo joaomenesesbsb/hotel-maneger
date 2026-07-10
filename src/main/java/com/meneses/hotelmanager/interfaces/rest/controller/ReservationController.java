@@ -32,10 +32,16 @@ public class ReservationController {
         return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
     }
 
-    @PutMapping(value = "/{id}")
-    public ResponseEntity<ReservationResponse> cancel(UUID idRequest) {
-        Reservation cancelledReservation = cancelReservationUseCase.cancel(idRequest);
-        return ResponseEntity.ok(ReservationResponseMapper.from(cancelledReservation));
+    @PutMapping(value = "/{id}/cancel")
+    public ResponseEntity<ReservationResponse> cancel(@PathVariable UUID id) {
+        Reservation reservation = cancelReservationUseCase.cancel(id);
+        return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
+    }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<ReservationResponse> check(@PathVariable UUID id) {
+        Reservation reservation = checkReservationUseCase.checkByReservationId(id);
+        return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
     }
 
 }
