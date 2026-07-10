@@ -8,10 +8,9 @@ import com.meneses.hotelmanager.interfaces.rest.response.ReservationResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/reservations")
@@ -31,6 +30,12 @@ public class ReservationController {
         Reservation reservation = createReservationUseCase.execute(request);
 
         return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
+    }
+
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<ReservationResponse> cancel(UUID idRequest) {
+        Reservation cancelledReservation = cancelReservationUseCase.cancel(idRequest);
+        return ResponseEntity.ok(ReservationResponseMapper.from(cancelledReservation));
     }
 
 }

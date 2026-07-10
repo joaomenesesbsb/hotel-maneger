@@ -12,7 +12,7 @@ public interface ReservationRepository {
 
     void confirm(UUID reservationId);
 
-    void cancel(UUID reservationId);
+    Reservation cancel(UUID reservationId);
 
     boolean ifReservationExists(UUID reservationId);
 
