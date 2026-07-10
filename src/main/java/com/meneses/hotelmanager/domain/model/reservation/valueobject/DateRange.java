@@ -32,6 +32,14 @@ public final class DateRange {
     }
 
     @Override
+    public String toString() {
+        return "DateRange{" +
+                "entry=" + entry +
+                ", departure=" + departure +
+                '}';
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         DateRange dataRange = (DateRange) o;

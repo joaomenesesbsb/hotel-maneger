@@ -115,14 +115,13 @@ public class ReservationTest {
 
     @Test
     void shouldNotRescheduleConfirmedReservation() {
-
         reservation.confirm();
 
         DateRange newPeriod = new DateRange(
-                LocalDate.now().plusDays(10),
+                LocalDate.now().plusDays(4),
                 LocalDate.now().plusDays(12)
         );
-
+        System.out.println(newPeriod.toString());
         assertThrows(
                 IllegalStateException.class,
                 () -> reservation.reschedule(newPeriod)

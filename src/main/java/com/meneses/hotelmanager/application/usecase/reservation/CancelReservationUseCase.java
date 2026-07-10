@@ -14,6 +14,7 @@ public class CancelReservationUseCase {
     private final ReservationRepository reservationRepository;
 
     public Reservation cancel(UUID reservationId) {
-        reservationRepository.cancel(reservationId);
+        Reservation reservation = reservationRepository.cancel(reservationId);
+        return  reservation;
     }
 }

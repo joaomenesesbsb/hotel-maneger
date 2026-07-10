@@ -85,7 +85,7 @@ public class Reservation {
     }
 
     public void reschedule(DateRange newPeriod) {
-        if (newPeriod.getEntry().isBefore(newPeriod.getDeparture())) {
+        if (!newPeriod.getEntry().isBefore(newPeriod.getDeparture())) {
             throw new IllegalArgumentException(
                     "Departure date cannot be before entry date"
             );
