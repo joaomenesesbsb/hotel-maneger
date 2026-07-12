@@ -1,6 +1,7 @@
 package com.meneses.hotelmanager.interfaces.rest.controller;
 
 import com.meneses.hotelmanager.application.dto.request.CreateReservationRequest;
+import com.meneses.hotelmanager.application.dto.request.RescheduleRequest;
 import com.meneses.hotelmanager.application.usecase.reservation.*;
 import com.meneses.hotelmanager.domain.model.reservation.Reservation;
 import com.meneses.hotelmanager.interfaces.rest.mappers.ReservationResponseMapper;
@@ -48,4 +49,10 @@ public class ReservationController {
         return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
     }
 
+    @PostMapping(value = "/reschedule")
+    public ResponseEntity<ReservationResponse> reschedule(
+            @RequestBody @Valid RescheduleRequest request) {
+        Reservation reservation = rescheduleReservationUseCase.reschedule(request);
+        return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
+    }
 }
