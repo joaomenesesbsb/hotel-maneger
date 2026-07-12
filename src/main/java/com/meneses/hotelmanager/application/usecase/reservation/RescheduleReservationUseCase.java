@@ -15,7 +15,7 @@ public class RescheduleReservationUseCase {
 
     private final ReservationRepository reservationRepository;
 
-    public Reservation reschedule(RescheduleRequest request) {
+    public Reservation execute(RescheduleRequest request) {
 
         Reservation reservation = reservationRepository.findReservationById(request.getReservationId());
 

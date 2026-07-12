@@ -13,7 +13,7 @@ public class ConfirmReservationUseCase {
 
     private final ReservationRepository reservationRepository;
 
-    public Reservation confirm(UUID reservationId) {
+    public Reservation execute(UUID reservationId) {
         return reservationRepository.confirm(reservationId);
     }
 }

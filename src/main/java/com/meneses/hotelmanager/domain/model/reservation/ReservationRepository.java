@@ -1,6 +1,9 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,4 +20,6 @@ public interface ReservationRepository {
     boolean ifReservationExists(UUID reservationId);
 
     Reservation update(Reservation reservation);
+
+    Page<Reservation> findAllByGuestId(UUID guestId, Pageable pageable      );
 }

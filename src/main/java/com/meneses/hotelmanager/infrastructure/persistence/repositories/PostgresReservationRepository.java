@@ -6,6 +6,8 @@ import com.meneses.hotelmanager.domain.model.reservation.ReservationRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.SpringDataReservationRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.entities.ReservationEntity;
 import com.meneses.hotelmanager.infrastructure.persistence.mappers.ReservationMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -39,6 +41,11 @@ public class PostgresReservationRepository implements ReservationRepository {
                 .orElseThrow(() -> new ReservationNotFoundException(id));
     }
 
+    @Override
+    public Page<Reservation> findAllByGuestId(UUID guestId, Pageable pageable) {
+        Page<ReservationEntity> entities = springDataRepository.findByGuestId(guestId, pageable);
+        return entities.map(ReservationMapper::toDomain);
+    }
 
     @Override
     public Reservation confirm(UUID id) {

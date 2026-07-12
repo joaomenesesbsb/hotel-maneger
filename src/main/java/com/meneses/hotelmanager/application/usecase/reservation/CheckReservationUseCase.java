@@ -14,7 +14,7 @@ public class CheckReservationUseCase {
 
     private final ReservationRepository reservationRepository;
 
-    public Reservation checkByReservationId(UUID id) {
+    public Reservation execute(UUID id) {
         return reservationRepository.findReservationById(id);
     }
 

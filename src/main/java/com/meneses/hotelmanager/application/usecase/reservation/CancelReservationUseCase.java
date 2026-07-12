@@ -13,7 +13,7 @@ public class CancelReservationUseCase {
 
     private final ReservationRepository reservationRepository;
 
-    public Reservation cancel(UUID reservationId) {
+    public Reservation execute(UUID reservationId) {
         Reservation reservation = reservationRepository.cancel(reservationId);
         return  reservation;
     }
