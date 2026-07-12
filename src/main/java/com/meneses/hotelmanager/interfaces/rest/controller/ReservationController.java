@@ -23,12 +23,10 @@ public class ReservationController {
     private final CheckReservationUseCase checkReservationUseCase;
     private final RescheduleReservationUseCase rescheduleReservationUseCase;
 
-    @PostMapping
+    @PostMapping(value = "/create")
     public ResponseEntity<ReservationResponse> create(
             @RequestBody @Valid CreateReservationRequest request) {
-
         Reservation reservation = createReservationUseCase.execute(request);
-
         return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
     }
 
@@ -41,6 +39,12 @@ public class ReservationController {
     @GetMapping(value = "/{id}")
     public ResponseEntity<ReservationResponse> check(@PathVariable UUID id) {
         Reservation reservation = checkReservationUseCase.checkByReservationId(id);
+        return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
+    }
+
+    @PostMapping(value = "/{id}/confirm")
+    public ResponseEntity<ReservationResponse> confirm(@PathVariable UUID id) {
+        Reservation reservation = confirmReservationUseCase.confirm(id);
         return ResponseEntity.ok(ReservationResponseMapper.from(reservation));
     }
 

@@ -10,7 +10,7 @@ public interface ReservationRepository {
     Optional<Reservation> findById(UUID guestId);
     public Reservation findReservationById(UUID reservationId);
 
-    void confirm(UUID reservationId);
+    Reservation confirm(UUID reservationId);
 
     Reservation cancel(UUID reservationId);
 

@@ -121,7 +121,6 @@ public class ReservationTest {
                 LocalDate.now().plusDays(4),
                 LocalDate.now().plusDays(12)
         );
-        System.out.println(newPeriod.toString());
         assertThrows(
                 IllegalStateException.class,
                 () -> reservation.reschedule(newPeriod)
