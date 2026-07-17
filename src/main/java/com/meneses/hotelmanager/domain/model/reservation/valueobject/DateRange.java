@@ -1,4 +1,4 @@
-package com.meneses.hotelmanager.shared.valueobject;
+package com.meneses.hotelmanager.domain.model.reservation.valueobject;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -29,6 +29,14 @@ public final class DateRange {
 
     public LocalDate getDeparture() {
         return departure;
+    }
+
+    @Override
+    public String toString() {
+        return "DateRange{" +
+                "entry=" + entry +
+                ", departure=" + departure +
+                '}';
     }
 
     @Override

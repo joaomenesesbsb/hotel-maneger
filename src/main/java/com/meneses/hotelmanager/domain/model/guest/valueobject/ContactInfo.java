@@ -1,4 +1,7 @@
-package com.meneses.hotelmanager.shared.valueobject;
+package com.meneses.hotelmanager.domain.model.guest.valueobject;
+
+import com.meneses.hotelmanager.shared.valueobject.Email;
+import com.meneses.hotelmanager.shared.valueobject.PhoneNumber;
 
 public class ContactInfo {
     private PhoneNumber phoneNumber;

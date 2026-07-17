@@ -1,9 +1,9 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
-import com.meneses.hotelmanager.domain.model.room.RoomType;
-import com.meneses.hotelmanager.shared.valueobject.DateRange;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.DateRange;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.ReservationTimestamps;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomType;
 import com.meneses.hotelmanager.shared.valueobject.Money;
-import com.meneses.hotelmanager.shared.valueobject.ReservatioTimestamps;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,7 +15,7 @@ public class Reservation {
     private DateRange period;
     private ReservationStatus status;
     private RoomType roomType;
-    private ReservatioTimestamps timestamps;
+    private ReservationTimestamps timestamps;
     private Integer numberOfGuests;
     private Money reservedDailyRate;
     private UUID guestId;
@@ -25,7 +25,7 @@ public class Reservation {
             DateRange period,
             ReservationStatus status,
             RoomType roomType,
-            ReservatioTimestamps timestamps,
+            ReservationTimestamps timestamps,
             Integer numberOfGuests,
             Money reservedDailyRate,
             UUID guestId
@@ -46,7 +46,7 @@ public class Reservation {
             Integer numberOfGuests,
             UUID guestId) {
 
-        ReservatioTimestamps timeStamps = ReservatioTimestamps.create();
+        ReservationTimestamps timeStamps = ReservationTimestamps.create();
         Reservation reservation =
                 new Reservation(
                         UUID.randomUUID(),
@@ -67,7 +67,7 @@ public class Reservation {
             DateRange period,
             ReservationStatus status,
             RoomType roomType,
-            ReservatioTimestamps timestamps,
+            ReservationTimestamps timestamps,
             Integer numberOfGuests,
             Money reservedDailyRate,
             UUID guestId
@@ -85,7 +85,7 @@ public class Reservation {
     }
 
     public void reschedule(DateRange newPeriod) {
-        if (newPeriod.getEntry().isBefore(newPeriod.getDeparture())) {
+        if (!newPeriod.getEntry().isBefore(newPeriod.getDeparture())) {
             throw new IllegalArgumentException(
                     "Departure date cannot be before entry date"
             );
@@ -148,7 +148,7 @@ public class Reservation {
     public RoomType getRoomType() {
         return roomType;
     }
-    public ReservatioTimestamps getTimestamps() {
+    public ReservationTimestamps getTimestamps() {
         return timestamps;
     }
     public LocalDate getRequestDate() {
@@ -166,7 +166,6 @@ public class Reservation {
     public BigDecimal getReservedDailyRateBigDecimal() {
         return reservedDailyRate.getAmount();
     }
-
     public UUID getGuestId() {
         return guestId;
     }

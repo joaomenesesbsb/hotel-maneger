@@ -1,20 +1,22 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
 
-import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.util.UUID;
 
 public interface ReservationRepository {
-    void save(Reservation reservation);
 
-    Optional<Reservation> findById(UUID guestId);
-    public Reservation findReservationById(UUID reservationId);
-
-    void confirm(UUID reservationId);
-
-    void cancel(UUID reservationId);
-
+    Reservation save(Reservation reservation);
+    Reservation findReservationById(UUID reservationId);
+    Reservation confirm(UUID reservationId);
+    Reservation cancel(UUID reservationId);
     boolean ifReservationExists(UUID reservationId);
-
     Reservation update(Reservation reservation);
+    Page<Reservation> findAllByGuestId(UUID guestId, Pageable pageable);
+    Page<Reservation> findAllByRoomTypeId(UUID roomTypeId, Pageable pageable);
+    Page<Reservation> findAllByStatus(ReservationStatus status, Pageable pageable);
+    Page<Reservation> findAllCheckingInToday(Pageable pageable);
+    void delete(UUID reservationId);
 }

@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.domain.model.reservation;
 
-import com.meneses.hotelmanager.domain.model.room.RoomType;
-import com.meneses.hotelmanager.shared.valueobject.DateRange;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomType;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.DateRange;
 import com.meneses.hotelmanager.shared.valueobject.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -115,14 +115,12 @@ public class ReservationTest {
 
     @Test
     void shouldNotRescheduleConfirmedReservation() {
-
         reservation.confirm();
 
         DateRange newPeriod = new DateRange(
-                LocalDate.now().plusDays(10),
+                LocalDate.now().plusDays(4),
                 LocalDate.now().plusDays(12)
         );
-
         assertThrows(
                 IllegalStateException.class,
                 () -> reservation.reschedule(newPeriod)

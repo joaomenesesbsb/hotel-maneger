@@ -1,6 +1,6 @@
-package com.meneses.hotelmanager.application.dto;
+package com.meneses.hotelmanager.application.dto.request;
 
-import com.meneses.hotelmanager.shared.valueobject.DateRange;
+import com.meneses.hotelmanager.domain.model.reservation.valueobject.DateRange;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.antlr.v4.runtime.misc.NotNull;
@@ -16,4 +16,8 @@ public class RescheduleRequest {
 
     @NotNull
     private UUID reservationId;
+
+    public DateRange toDateRange() {
+        return new DateRange(period.getEntry(), period.getDeparture());
+    }
 }
