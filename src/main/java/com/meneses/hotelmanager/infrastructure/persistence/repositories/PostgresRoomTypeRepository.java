@@ -1,7 +1,7 @@
 package com.meneses.hotelmanager.infrastructure.persistence.repositories;
 
-import com.meneses.hotelmanager.domain.model.room.RoomType;
-import com.meneses.hotelmanager.domain.model.room.RoomTypeRepository;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomType;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomTypeRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.SpringDataRoomTypeRepository;
 import com.meneses.hotelmanager.infrastructure.persistence.mappers.RoomTypeMapper;
 import org.springframework.stereotype.Component;

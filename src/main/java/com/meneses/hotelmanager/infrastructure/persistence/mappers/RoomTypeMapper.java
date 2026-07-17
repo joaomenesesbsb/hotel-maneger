@@ -1,6 +1,6 @@
 package com.meneses.hotelmanager.infrastructure.persistence.mappers;
 
-import com.meneses.hotelmanager.domain.model.room.RoomType;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomType;
 import com.meneses.hotelmanager.infrastructure.persistence.entities.RoomTypeEntity;
 
 public class RoomTypeMapper {

@@ -1,4 +1,4 @@
-package com.meneses.hotelmanager.domain.model.room;
+package com.meneses.hotelmanager.domain.model.roomtype;
 
 import com.meneses.hotelmanager.shared.valueobject.Money;
 

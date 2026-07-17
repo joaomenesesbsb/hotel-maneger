@@ -1,4 +1,4 @@
-package com.meneses.hotelmanager.domain.model.room;
+package com.meneses.hotelmanager.domain.model.roomtype;
 
 import java.util.Optional;
 import java.util.UUID;

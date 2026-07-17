@@ -2,7 +2,7 @@ package com.meneses.hotelmanager.domain.model.reservation;
 
 import com.meneses.hotelmanager.domain.model.reservation.valueobject.DateRange;
 import com.meneses.hotelmanager.domain.model.reservation.valueobject.ReservationTimestamps;
-import com.meneses.hotelmanager.domain.model.room.RoomType;
+import com.meneses.hotelmanager.domain.model.roomtype.RoomType;
 import com.meneses.hotelmanager.shared.valueobject.Money;
 
 import java.math.BigDecimal;
@@ -166,7 +166,6 @@ public class Reservation {
     public BigDecimal getReservedDailyRateBigDecimal() {
         return reservedDailyRate.getAmount();
     }
-
     public UUID getGuestId() {
         return guestId;
     }
